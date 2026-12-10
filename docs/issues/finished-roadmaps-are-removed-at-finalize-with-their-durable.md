@@ -35,24 +35,18 @@ the directory listing.
 
 ## Acceptance
 
-- Finalizing a finished roadmap triages its content before anything is
-  deleted: each Decisions-so-far entry that passes name-it's three-part test
-  becomes an accepted ADR, each Fog line is filed through `log-it`, and the
-  Shipped list lands in a named durable doc under `docs/reference/` (or the
-  area's existing record), listing each slice, its date and its outcome.
-- The roadmap file is deleted in the same change, before the commit ship-it
-  makes, so the commit that finalizes a roadmap also removes it.
 - A check fails when a roadmap file with `completed:` in its frontmatter is
   still in the tree, wired where commits happen (`scripts/check.mjs` or the
   commit guard), so the rule holds for a commit made outside ship-it too.
-- The five completed roadmaps are removed this way in the same change, their
-  decisions, Fog lines and Shipped bullets triaged first.
 - `npm test && npm run check` pass, and a fixture proves a finalize leaves no
   roadmap file and does leave the durable record.
-- `FINALIZE.md` no longer says "Never delete the roadmap"; `roadmap-it` and
-  any other doc that says a completed roadmap keeps its file is updated.
 
 ## Notes
+
+- Backlog audit 2026-12-10: triage before delete, removal in the same change
+  and the "Never delete" wording are done (`skills/ship-it/FINALIZE.md:5,62-79`),
+  and the five roadmaps are gone (`docs/reference/history.md`); those lines
+  were dropped from Acceptance. The fixture was not confirmed, so it stays.
 
 - `skills/ship-it/FINALIZE.md:3`, `:26-32` (Paths), `:45-50` (offers c and d),
   `:60`.
