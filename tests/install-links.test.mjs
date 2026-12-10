@@ -65,7 +65,10 @@ test('place copies by default; with link it falls back from a refused symlink: j
 });
 
 test('the installer folds case only where the filesystem does, so a POSIX pair differing by case is two paths', { skip: process.platform === 'win32' && 'a Windows filesystem folds case' }, () => {
-  assert.equal(sameTarget('/tmp/A', '/tmp/a'), false);
+  // Fresh paths that do not exist: a fixed `/tmp/a` that does exist is one
+  // directory under both spellings on a case-folding volume (macOS default).
+  const dir = tmpDir('do-it-case-');
+  assert.equal(sameTarget(path.join(dir, 'A'), path.join(dir, 'a')), false);
 });
 
 test('an install copies skills and files, records both in the manifest, refreshes a changed source, and uninstall removes exactly them', () => {

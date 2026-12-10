@@ -37,20 +37,20 @@ First match wins:
 3. Issue refs in the commit messages or branch name (`#12`, `owner/repo#12`,
    `ABC-123`): call the Skill tool with "track-it" and fetch them.
 4. A spec or plan file under `docs/` named after the branch or feature.
-5. Ask the user. "There is none" means the Spec reviewer is skipped and the
-   report says so.
+5. Ask the user. "There is none" skips the Spec reviewer; the report says so.
 
 ## 3. The standards
 
 Collect every file in the repo that says how code should be written:
-`CODING_STANDARDS.md`, `CONTRIBUTING.md`, `AGENTS.md`, style guides,
-`.compliance-rules/coding-standards*.md`, anything the caller adds. On top
-of those, the Standards reviewer always carries the smell baseline in
+`CODING_STANDARDS.md`, `CONTRIBUTING.md`, `AGENTS.md`, style guides, the
+`### Seam rules` in the root `CONTEXT.md` and in each changed path's area one
+([CONTEXT-FORMAT.md](../name-it/CONTEXT-FORMAT.md); only those lines bind),
+`.compliance-rules/coding-standards*.md`, anything the caller adds. On top of
+those, the Standards reviewer always carries the smell baseline in
 [SMELLS.md](SMELLS.md) and the fit and hygiene baseline in
 [BASELINE.md](BASELINE.md), under two rules: a documented repo rule beats a
-baseline wherever they disagree, and a smell is always a judgement call,
-never a hard violation. Neither reviewer reports what a linter or formatter
-already enforces.
+baseline wherever they disagree, and a smell is always a judgement call, never
+a hard violation. Neither reviewer reports what linters or formatters enforce.
 
 ## 4. Two reviewers at once
 

@@ -50,7 +50,8 @@ export function mapFromContextMap(root, cfg, budget = MAP_BUDGET) {
   return clip(head + body(twoColumns), budget);
 }
 
-// First rows of the reference module map, as written by map-it.
+// First rows of the reference module map, as written by map-it. Only the
+// first table: the Hubs and Edges tables below it are not modules.
 export function mapFromReference(root, cfg, budget = MAP_BUDGET) {
   const dir = resolveDocs(root, cfg).referenceDir;
   if (!dir?.path) return '';
@@ -61,7 +62,11 @@ export function mapFromReference(root, cfg, budget = MAP_BUDGET) {
   } catch {
     return '';
   }
-  const rows = text.split(/\r?\n/).filter((l) => /^\s*\|/.test(l));
+  const lines = text.split(/\r?\n/);
+  const start = lines.findIndex((l) => /^\s*\|/.test(l));
+  if (start < 0) return '';
+  const end = lines.findIndex((l, i) => i > start && !/^\s*\|/.test(l));
+  const rows = lines.slice(start, end < 0 ? lines.length : end);
   if (rows.length < 3) return '';
   const rel = path.relative(root, file).split(path.sep).join('/');
   const body = rows.map((r) => (r.length > 200 ? `${r.slice(0, 197)}...|` : r)).join('\n');

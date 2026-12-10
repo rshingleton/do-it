@@ -94,7 +94,8 @@
         "I'm new to this repo, map how it is structured",
         "where does the billing logic live and how does it fit together",
         "write reference docs for the auth area before we plan changes there",
-        "docs/reference is stale, refresh the map of the codebase"
+        "docs/reference is stale, refresh the map of the codebase",
+        "map how our services talk to each other and which one owns which tables"
       ],
       "negative": [
         { "prompt": "audit this codebase for bugs and test gaps", "owner": "sweep-it" },

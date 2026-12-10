@@ -529,6 +529,9 @@ how to add one.
 | [shinpr/claude-code-workflows](https://github.com/shinpr/claude-code-workflows) | For the complete run: one batch approval, a per-task commit gate, a boundary check before staging, readiness states for decisions, and a final review of the whole change |
 | [glebis/claude-skills](https://github.com/glebis/claude-skills) | For the complete run, from its feature-factory: two gates, a flaky check counted as a failure, a plan audit, and short retro lines |
 | [chinmaypandya/noman](https://github.com/chinmaypandya/noman) | Three review checks in `review-it`: weighing an unrequested public API or shared helper above internal code, fixing a cause rather than a symptom, and flagging hard-coded lists |
+| [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | In `map-it`: refreshing only what changed since the commit the map was made at, a reading order for newcomers, and finding entry points by name pattern |
+| [JordanCoin/codemap](https://github.com/JordanCoin/codemap) | In `map-it`: the most-imported files as hubs, with counts marked partial when the search cannot see every import |
+| [IBM/ai-assisted-modernization](https://github.com/IBM/ai-assisted-modernization) | In `map-it`: the services page and data ownership table. In `deepen-it`: shared-store and duplicate-rule friction, strength backed by evidence signals, and writing a settled seam down as rules |
 | [mattpocock/skills](https://github.com/mattpocock/skills) (MIT) | The ideas behind the discipline skills, written fresh here: `grill-it`, `name-it`, `design-it`, `test-it`, `debug-it`, `review-it`, `look-it-up`, `sketch-it`, `pass-it`, `skill-it`, `deepen-it`, `retro-it` |
 
 Where do-it runs on or calls other tools, they keep their own licenses and

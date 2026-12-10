@@ -14,8 +14,8 @@ names exist, the CONTEXT file wins; mention the other one, do not merge it.
 ## An area's CONTEXT.md
 
 Five sections, in this order. name-it writes **Terms**; `map-it` writes the
-rest. A file with only a title and Terms is valid, and so is one where Terms
-is still missing.
+rest, except **Seam rules** (below). A file with only a title and Terms is
+valid, and so is one where Terms is still missing.
 
 Files written before this shape may use other headings ("Domain Concepts",
 "Status"). A section that defines domain words counts as Terms. Keep every
@@ -56,7 +56,18 @@ _Not_: order lines, manifest
 
 - Shipments are split per carrier, never per warehouse
   ([ADR 0003](docs/adr/0003-split-by-carrier.md)).
+
+### Seam rules
+
+- Only `src/carrier/` calls a carrier API; a second caller spreads carrier
+  quirks across the service.
 ```
+
+**Seam rules:** an optional `### Seam rules` subsection, always the last part
+of Design notes. `deepen-it` writes it (creating Design notes when missing),
+one line per rule a later change could break, with the failure it prevents.
+`review-it` treats these lines as binding. A `map-it` refresh replaces only
+the Design notes text above the heading and never edits below it.
 
 Term rules:
 
