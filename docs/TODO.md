@@ -8,8 +8,8 @@ Next id: T381
 ## Open
 
 - [ ] T346 `docs/adr/` has no ADR for the run record's span fields (`active_ms`, `active_since`, `last_seen`) and for `audit_spent` redefining what `audit_cap` counts `debt` (run-caps-count-work audit)
-- [ ] T347 `tests/run-gate.test.mjs:51` repeats the `auditFailed` helper that `tests/tracks-record.test.mjs:64` also adds; one helper in `tests/fakes.mjs` serves both `debt` (run-caps-count-work audit)
-- [ ] T348 `tests/run-gate.test.mjs:171` `fresh()` reads like a boolean but returns a timestamp; `resetRun` or `newRunAt` says what it does `nice-to-have` (run-caps-count-work audit)
+- [ ] T347 `tests/run-gate.test.mjs:54` repeats the `auditFailed` helper that `tests/tracks-record.test.mjs:64` also adds; one helper in `tests/fakes.mjs` serves both `debt` (run-caps-count-work audit)
+- [ ] T348 `tests/run-gate.test.mjs:174` `fresh()` reads like a boolean but returns a timestamp; `resetRun` or `newRunAt` says what it does `nice-to-have` (run-caps-count-work audit)
 - [ ] T349 `tests/run-gate.test.mjs:239` repeats the empty-cap case already asserted at 201-207 `nice-to-have` (run-caps-count-work audit)
 - [ ] T350 `tests/run-gate.test.mjs:271,335,347` pass `fixture()` flags that the `fresh()` call on the next line discards `nice-to-have` (run-caps-count-work audit)
 
@@ -32,7 +32,7 @@ Next id: T381
 - [ ] T32 Path-scoped standards files that load only when matching files are edited; includes review-it applying a standards file only to changed files under its directory (monorepos) `idea` (research: Kiro steering, claude-code code-review)
 - [ ] T44 Explore: move shared config and doc resolution from skills/track-it/scripts into a top-level lib/ `question` (deepen-it 2026-10-19, candidate 6)
 - [ ] T45 Explore: merge map-it with sweep-it as a single skill with modes `question` (deepen-it 2026-10-19, candidate 7; not recommended now; the log-it and todo-it half shipped as single-intake)
-- [ ] T46 Code map in large repos, Claude Code half (the OpenCode plugin's per-session cache shipped, R19): cache the map keyed by HEAD and index mtime so subagent starts reuse it, and fall back to tracked files only (no untracked walk) when the 1.5 s timeout hits `idea` (hooks/lib/codemap.mjs:73-77; codemap-containers review)
+- [ ] T46 Code map in large repos, Claude Code half (the OpenCode plugin's per-session cache shipped, R19): cache the map keyed by HEAD and index mtime so subagent starts reuse it, and fall back to tracked files only (no untracked walk) when the 1.5 s timeout hits `idea` (hooks/lib/codemap.mjs:78-85; codemap-containers review)
 - [ ] T47 Explore self-improving mechanisms for the skill base: review the references, then decide what fits (e.g. extend retro-it, feed audit findings and user corrections back into skills, checks and evals) `question` (user 2026-10-19; after the current plans)
   - References: https://github.com/BerriAI/self-improving-agent, https://github.com/microsoft/Trace, https://github.com/XMUDeepLIT/Awesome-Self-Evolving-Agents, https://github.com/selfimproving-agent/awesome-Self-Improving-Agents
   - Related: T29 (retro-it mines transcripts for corrections), T22 (red-flag tables from observed failures), T23 (behaviour evals and routing eval variants).
@@ -49,23 +49,11 @@ Next id: T381
 - [ ] T257 The Contract check hard-codes `node skills/do-it/scripts/contract.mjs`, so it exits ENOENT in a project without a skills directory `debt` (tracks-mode audit; CHECKS.md:22)
 - [ ] T258 The Contract analyze row sits among the lane S checks, so every plan outside a track now fails the pass `debt` (tracks-mode audit; CHECKS.md:16)
 - [ ] T259 `runVerifyMerged` lacks `runVerify`'s non-git guard: it runs the suite, then fails in `fingerprintOf` and records nothing `debt` (tracks-mode audit; runs.mjs:243-254)
-- [ ] T260 `run verify --merged` takes the check slot but records no `waited_ms`, so its queue time counts against the slice cap `nice-to-have` (tracks-mode audit; runs.mjs:252)
 - [ ] T263 `hintBatch` takes a lead count and a one-adapter closure while `byId` is already in scope; pass the lead ids and the slice map `debt` (planning-locality audit; run.mjs:281,328)
 - [ ] T264 `run.mjs` states the hint rule three times, in `hintBatch`'s comment and twice at 301-306, and the copies can drift `nice-to-have` (planning-locality audit; run.mjs:301-306)
 - [ ] T267 A roadmap `Files: none` cell parses as a hint path named `none`, so two such slices collide; treat `none`, `n/a`, `-` and empty as no hint `debt` (planning-locality audit; roadmap.mjs:69)
 - [ ] T270 `parseFileList` takes text while every caller already holds section lines; accept an array of lines too `nice-to-have` (planning-locality audit; fileset.mjs:19)
-  - Move one side into `scripts/lib/` so the import graph is a DAG.
-  - T78's hook-registration check is where this belongs.
-  - One shared helper, as `tests/mini-root.mjs` already did for the two install fixtures.
-- [ ] T281 `docs/DESIGN.md`'s `scripts/` tree names neither `doctor.mjs` nor `version-gate.mjs`, the two files a reader would look for `nice-to-have` (install-freshness audit 10)
-- [ ] T282 `docs/reference/install-routes.md` quotes a home path and this checkout's branch as evidence, which no other doc does and no reader can reproduce `nice-to-have` (install-freshness audit 11)
-- [ ] T289 `docs/reference/install-routes.md:242` says a machine with either lock gets a `skills CLI:` line, but the doctor reads the project lock only at `cwd` and a project lock stores no date `nice-to-have` (install-routes audit, 2026-11-16)
-- [ ] T290 `docs/reference/install-routes.md:240` leaves the sixth CLI host unnamed and credits six hosts to one `.agents/skills` install `nice-to-have` (install-routes audit, 2026-11-16)
-- [ ] T291 `docs/reference/install-routes.md:41` says "the symlink install command", which now reads as the Install column's one-liner, not the doctor's `node <checkout>/scripts/install.mjs` `nice-to-have` (install-routes audit, 2026-11-16)
-- [ ] T292 `docs/reference/install-routes.md:212` records a macOS probe under "The CLI route on this machine", beside the doc's Windows facts `nice-to-have` (install-routes audit, 2026-11-16)
-- [ ] T293 `docs/reference/install-routes.md:28` opens with "One route per host." and closes with "Either way, one route per host" `nice-to-have` (install-routes audit, 2026-11-16)
 - [ ] T298 A complete run defaults to three tracks and no ask below three is accepted, except a commit mode that writes no branch `debt` (sweep 2026-11-16, user request; roadmap todo-clearance-2026-11 R67)
-- [ ] T299 `docs/reference/history.md:8` says every file was removed after the record was written, false for backlog-cleanup-2026-11 (deleted in 0d2a310, its section added in 8157e83) `nice-to-have` (R4 ship review)
 - [ ] T300 `tests/roadmap-coverage.test.mjs:102` pins the words "R2 to R16", so a reword to "R2 through R16" fails with "the open slices are named" `nice-to-have` (R4 ship review)
 - [ ] T301 `tests/roadmap-coverage.test.mjs:110` accepts any mention, so moving T234 from R63's Items into a Fog bullet stays green while "each owns a slice" becomes false `nice-to-have` (R4 ship review)
 - [ ] T302 `skills/do-it/STATE.md:26` says `show` prints `root` while every other run command refuses, but `run show` refuses too; say "every run command but `new`" `nice-to-have` (R2 ship review)
@@ -82,7 +70,6 @@ Next id: T381
 - [ ] T315 `tests/work.test.mjs` reads the `## Link` rule with `doc.slice(doc.indexOf('...'))` to EOF, so moving that paragraph below `## Lane M` still passes while the format states the rule after the section it describes `nice-to-have` (R7 round-2 review)
 - [ ] T316 `skills/do-it/SKILL.md:35-36` lost "with the reason and what the scout found" when R5 wrapped the lane line, so the line no longer asks for the scout's finding `nice-to-have` (R5 round-1 review)
 - [ ] T317 `skills/prove-it/SKILL.md:40` now reads "400 words", turning the report's cap into an exact count; the architecture brief said "under 400 words" `nice-to-have` (R5 round-1 review)
-- [ ] T318 `skills/prove-it/SKILL.md:16-18` puts the `docs/planning/` and `docs/issues/` exclusions before `git ls-files --others --exclude-standard`, so they read as applying to the command rather than the change `nice-to-have` (R5 round-1 review)
 - [ ] T319 `skills/finish-it/SKILL.md:78` now says "just wait", dropping the completion notice it waits for `nice-to-have` (R5 round-1 review)
 - [ ] T320 `npm run check` has no 80-column rule, though the M2 exit asks it to fail an 81-column skill line; R5 wrapped only its seven files, so the rest of `skills/**/*.md` still runs past 80 columns `nice-to-have` (R5 ship; milestone exit)
 - [ ] T321 `README.md:218-219`'s "so those hosts take one route or the other" holds only for the three hosts that read `~/.agents/skills`: OpenCode also reads `~/.claude/skills`, whose links the symlink install keeps `nice-to-have` (R10 round-1 review)
@@ -92,7 +79,6 @@ Next id: T381
 - [ ] T325 `tests/run-commit.test.mjs:688` asserts `git branch --list do-it/road` is empty, which holds even while HEAD is on that unborn branch, so the assertion can never fail; `show-ref --verify` would `nice-to-have` (R14 round-1 review)
 - [ ] T326 `tests/run-gate.test.mjs:624-633` stopped pinning `skills/finish-it/SKILL.md:37-38`, so deleting "a parked or resumed slice" leaves it green while the test name still claims it `nice-to-have` (R11 round-1 review)
 - [ ] T327 `evals/routing.json:164,169` share the clause "one failing test at a time"; a reword keeps the positives distinct `nice-to-have` (R17 round-1 review)
-- [ ] T328 `tests/run-gate.test.mjs:862-865`'s users scan is unobservable: every `run.mjs` export also appears in `skills/do-it/scripts`, so deleting the tests/hooks/plugin spreads stays green; a test-only export fixture would pin it `nice-to-have` (R12 round-1 review)
 - [ ] T330 `skills/do-it/scripts/work.mjs:129`'s `planningExclude` still filters with `!rel.startsWith('..')`, so a root-level `..plans` directory yields an empty exclude and its files enter the fingerprint; use `insideRoot` there too `nice-to-have` (R20 round-1 review)
 - [ ] T331 `skills/do-it/scripts/commit.mjs:104`'s `worktreeRenames` keeps only `isFile()` names, so a renamed symlink is unpaired and its old path never reads `gone` `nice-to-have` (R20 round-1 review)
 - [ ] T332 `skills/usage-it/scripts/usage.mjs:123-124` and `ledger.mjs:91` still say a record counted whole is placed "by their last message", but after R25 the "before time buckets" label fires only on a record with no `at`, which `ledger.mjs:112-113` places by its `start` `nice-to-have` (R25 review)
@@ -104,7 +90,6 @@ Next id: T381
 - [ ] T340 `skills/setup-it/scripts/default-branch.mjs:10` says "Always exits 0", then states `git()` throws; with git off PATH the CLI exits 1 with a stack, so the line should read "exits 0 for every answer" `nice-to-have` (R26 review)
 - [ ] T341 `tests/opencode-usage.test.mjs:43` ("v1 events: each completed message counts once, a subagent session keeps its agent") failed once as `true !== false` under load in R32's verify and passed on rerun, parking R32; it must be time- or order-dependent `debt` (R32 verify, 2026-11-17)
 - [ ] T342 `skills/do-it/scripts/changeset.mjs:270` freezes the hash at git's empty blob when a plan's `## Files` entry cannot be matched (a line like `- a.js (new)`), so that item's own change never reads `STALE_VERIFY`; an unmatched path should throw or fall back to the whole tree `debt` (R30 review)
-- [ ] T343 `skills/do-it/scripts/work.mjs:148` says "so only the audit's diff catches it", but `skills/prove-it/SKILL.md` scopes the audit diff to the same `## Files`, so an out-of-plan edit is caught by neither `nice-to-have` (R30 review)
 - [ ] T344 The merged gate inherits the fingerprint's file scope, so it no longer reports `STALE_VERIFY` when another item's file changes after a slice's merged check; the plan's Non-goals said the merged check was out of scope `nice-to-have` (R30 review)
 - [ ] T354 `skills/prove-it/SKILL.md:92-94` still says "the `block` event above set" and names `unblock`/`build-done`, with no `--since` case; a fresh reviewer rejected it as a nit in round 2, two later reviewers raised it as a Should `nice-to-have` (track-audit-followups audit)
 - [ ] T355 `skills/prove-it/SKILL.md:55`: the `--since` sentence ends the validate paragraph instead of leading §4 (the test comment says it leads), and "audit write" does not plainly cover the lane S and M write-up at line 66 `nice-to-have` (track-audit-followups audit)
@@ -119,7 +104,7 @@ Next id: T381
 - [ ] T364 `skills/prove-it/ROUNDS.md:56` runs 103 columns where its neighbours wrap near 80; `tests/audit-convergence.test.mjs` and `tests/tracks-record.test.mjs` repeat the whitespace-flatten shape instead of sharing `flat`, and `tests/tracks-record.test.mjs:317` picks a section by a length check `nice-to-have` (should-fix-policy audit)
 - [ ] T365 The Should pass cannot be told apart from a review-driven `reaudit` in state; both spend `clean_passes`, so the cap of 3 is the only hard backstop, and only the prose `Should pass` marker separates them (a `reaudit --should` event would) `idea` (should-fix-policy audit)
 - [ ] T366 The tests for the Should policy pin a phrase per caller (`small and local`, `open Should and Nice`), so a sentence that moves or is contradicted still passes; one test that checks ROUNDS.md's rules against each caller would pin the policy itself `nice-to-have` (should-fix-policy audit)
-- [ ] T367 `skills/do-it/scripts/run.mjs:449-453` and `work.mjs:415-418`: a recorded slice whose roadmap row was renamed or deleted refuses `run remove` forever with "ship or drop them on the roadmap", which cannot work (the escape is `run slice <id> shipped`; say so); the roadmap argument is not compared with the run's own roadmap (refuse unless its basename equals the slug, no stored field needed); and `tests/run-remove.test.mjs:115` passes for the wrong reason, since `removeRun` never reads `max_slices`, with no open-decisions case `debt` (central-history audit)
+- [ ] T367 `skills/do-it/scripts/run.mjs:449-453` and `work.mjs:415-418`: a recorded slice whose roadmap row was renamed or deleted refuses `run remove` forever with "ship or drop them on the roadmap", which cannot work (the escape is `run slice <id> shipped`; say so); the roadmap argument is not compared with the run's own roadmap (refuse unless its basename equals the slug, no stored field needed); and `tests/run-remove.test.mjs:141` passes for the wrong reason, since `removeRun` never reads `max_slices`, with no open-decisions case `debt` (central-history audit)
 - [ ] T368 `skills/do-it/scripts/run.mjs:449`: the `recorded` filter is a dense one-liner doing three things (build a `shippedHere` set); `showRun` runs twice on one `remove`; `toPosix(path.relative(ctx.root, ctx.planningDir))` is computed in `trackedUnder` and `planningExclude`; two comments restate the code; the `!why.length && !road.finished` fallback is unreachable `nice-to-have` (central-history audit)
 - [ ] T369 `skills/do-it/scripts/check-slot.mjs:31`: `lockIsFresh` takes `now` and `staleMs` options that nothing passes `nice-to-have` (central-history audit)
 - [ ] T370 A `--complete` run that stops early (a cap, a parked slice nobody resumes) keeps `<slug>.run/` indefinitely: no abandon path removes it with its record `nice-to-have` (central-history audit)
@@ -131,5 +116,4 @@ Next id: T381
 - [ ] T376 `skills/build-it/scripts/parallel.mjs:25`: `excludes` repeats how `work.mjs` finds the planning dir and issue store; share one helper `debt` (parallel-builds audit)
 - [ ] T377 `skills/build-it/scripts/parallel.mjs:55-56`: if the second `git branch` in `snapshot` fails, the `--snapshot` ref is left behind; delete it on failure `nice-to-have` (parallel-builds audit)
 - [ ] T378 `skills/build-it/scripts/parallel.mjs`: `do-it/<id>`, `--snapshot` and `--phase-N` names are built in `snapshot`, `land` and PARALLEL.md separately; one `branches(id)` helper `nice-to-have` (parallel-builds audit)
-- [ ] T379 `tests/changeset.test.mjs:313`'s 6s wall-clock bound fails under `npm test`'s parallel files on this machine (7-8s), while the file passes alone; raise the bound or measure differently `debt` (copy-installs audit)
 - [ ] T380 `scripts/install.mjs` under `--link` rewrites a file it must store as a copy on every run, because a fallback copy is indistinguishable from a wanted link `nice-to-have` (copy-installs audit)

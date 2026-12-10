@@ -46,3 +46,8 @@ is not recorded and the loop stalls on a machine-load artefact.
 - A parallel run also makes `timing` assertions in `tests/hooks-regressions`
   suspect (the "fast on its own prefixes" ReDoS test is one worth keeping, so
   widen it rather than delete it).
+
+## Log
+
+- 2026-12-10: Merged from to-do T379 (backlog audit 2026-12-10): `tests/changeset.test.mjs:313`'s 6 s wall-clock bound fails under `npm test`'s parallel files on this machine (7-8 s) while the file passes alone; raise the bound or measure differently (copy-installs audit). Related open to-dos: T304, T314, T341.
+

@@ -16,9 +16,11 @@ The Verifiable rule only asks that a check be observable. A verify command can p
 ## Acceptance
 
 - Each runnable verify command states what output counts as failure
-- The command's target is probed: the npm script is in package.json, the path exists
-- Failures reported before plan approval
 
 ## Notes
+
+- Backlog audit 2026-12-10: the target probe and the before-approval report
+  already hold (`skills/do-it/scripts/contract.mjs:134-139,158`,
+  `skills/scope-it/CHECKS.md:16,31-35`), so they were dropped from Acceptance.
 
 Small to medium. `contract.mjs` already runs the Contract check as a command.
