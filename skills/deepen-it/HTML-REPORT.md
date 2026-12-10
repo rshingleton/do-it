@@ -47,7 +47,12 @@ An `<article>` holding, top to bottom:
 
 1. A title that names the move, such as "Fold the refund helpers into Refund".
 2. Two badges: strength (`Strong` green, `Worth exploring` amber, `Speculative`
-   grey) and the dependency kind from DEEPENING.md in `design-it`.
+   grey) and the dependency kind from DEEPENING.md in `design-it`. Under them,
+   the evidence signals the strength rests on, as small grey tags. The
+   signals: churn hot spot; 3+ duplicates of one rule; 5+ callers or 3+
+   calling modules; writes across a seam; fails the deletion test. `Strong`
+   needs two independent signals (not two readings of the same fact),
+   `Worth exploring` one, `Speculative` none (reasoning only).
 3. The files involved, in monospace.
 4. Before and after diagrams side by side, each about 300px tall.
 5. The friction in one sentence, then the deepened shape in one sentence.

@@ -29,6 +29,9 @@ public view; this file is the licence record.
 | [glebis/claude-skills](https://github.com/glebis/claude-skills) | MIT | idea-only | Two gates, flaky check as failure, plan audit, short retro lines | 2026-11-19 |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | idea-only | The ideas behind the discipline skills, written fresh here (no text adapted; the owner confirmed 2026-11-19) | 2026-11-19 |
 | [chinmaypandya/noman](https://github.com/chinmaypandya/noman) | MIT | idea-only | Review checks: unrequested public surface weighed higher, cause not symptom, hard-coded lists | 2026-11-19 |
+| [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | MIT | idea-only | map-it: refresh from the commit the map was made at, a reading order, entry points by name pattern | 2026-12-10 |
+| [JordanCoin/codemap](https://github.com/JordanCoin/codemap) | MIT | idea-only | map-it: hub files by importer count, counts marked partial when the search cannot see every import | 2026-12-10 |
+| [IBM/ai-assisted-modernization](https://github.com/IBM/ai-assisted-modernization) | Apache-2.0 | idea-only | map-it: services page and data ownership table. deepen-it: data and duplication friction signals, evidence-backed strength, seam rules | 2026-12-10 |
 
 A source with licence `none` is all rights reserved: take the idea, never the
 text. Confirm with the author before relying on more than the idea.

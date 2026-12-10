@@ -26,7 +26,10 @@ Structure pays back where code keeps changing, so look there first.
   (`git log --format= --name-only -n 300 | sort | uniq -c | sort -rn | head -30`)
   and the areas `sweep-it` or `prove-it` flagged under architecture notes.
 - `docs/reference/` (from `map-it`) is the fastest way into an unfamiliar
-  area; confirm what it says in the code.
+  area, its data ownership table included; confirm what it says in the code.
+- A service or set of services can be the area: a service is a module, its
+  API the interface, a network call a seam. Services that always change or
+  deploy together, or chain calls to answer one request, are friction.
 
 ## 2. Explore
 
@@ -43,6 +46,8 @@ friction, not fixes:
   than three real uses (inline these; skip thin code kept on purpose, per the
   guards in [SMELLS.md](../review-it/SMELLS.md));
 - callers reach past a seam into internals;
+- one operation writes stores other modules own, or two modules write one store;
+- the same rule (validate, calculate, convert, format) is written in 3+ places;
 - the behaviour that matters most cannot be tested through any interface.
 
 Run the **deletion test** ([design-it](../design-it/SKILL.md)) on each
@@ -56,11 +61,10 @@ its absolute path in the reply. One card per candidate:
 
 - the modules and files involved;
 - the friction, in one sentence;
-- the deepened shape, in one sentence (the shape, not the interface: that
-  comes in step 4);
+- the deepened shape in one sentence (not the interface: that is step 4);
 - the gains, as leverage, locality and test-surface wins;
 - a before and after diagram side by side;
-- a strength badge: `Strong`, `Worth exploring` or `Speculative`;
+- a strength badge set by the evidence signals in [HTML-REPORT.md](HTML-REPORT.md);
 - an ADR callout when it argues against an accepted decision.
 
 Close the page with a **top pick** and one sentence of why. Then ask which
@@ -77,6 +81,11 @@ Keep the domain model current as it settles: call the Skill tool with
 "name-it" when the deepened module needs a name the area's Terms lack, a term
 gets sharper, or the user rejects the candidate for a reason the next review
 should not have to rediscover (offer an ADR then, and only then).
+
+Once it settles, write only the rules a later change could break, one line
+each with the failure it prevents ("only `orders/` writes `orders`; a second
+writer re-couples"). Place them per [CONTEXT-FORMAT.md](../name-it/CONTEXT-FORMAT.md)
+**Seam rules**: the area's `CONTEXT.md`, or the root's for a repo-wide rule.
 
 ## 5. Hand off
 

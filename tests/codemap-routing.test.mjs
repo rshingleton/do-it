@@ -56,6 +56,18 @@ test('code map prefers the reference module map', () => {
   assert.equal(mapFromReference(dir, { ...DEFAULTS, DO_IT_REFERENCE_DIR: 'nowhere' }), '');
 });
 
+test('code map takes only the module table, not the hubs or edges tables after it', () => {
+  const dir = repoWith(['src/a.ts']);
+  fs.mkdirSync(path.join(dir, 'docs/reference'), { recursive: true });
+  fs.writeFileSync(
+    path.join(dir, 'docs/reference/module-map.md'),
+    '# Modules\n\n| Module | Path |\n|---|---|\n| Orders | `src/orders/` |\n\n## Hubs\n\n| File | Importers |\n|---|---|\n| `src/db.ts` | 12 |\n',
+  );
+  const map = mapFromReference(dir, DEFAULTS);
+  assert.match(map, /\| Orders \|/);
+  assert.doesNotMatch(map, /Importers|src\/db\.ts/);
+});
+
 const listing = (files) => ({ run: () => ({ status: 0, stdout: files.join('\0') }) });
 
 test('code map lists monorepo packages by name (T5)', () => {
