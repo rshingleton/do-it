@@ -4,7 +4,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SKILLS = path.resolve(HERE, '../..');
@@ -36,12 +36,14 @@ export function descriptionSizes(skillsDir = SKILLS) {
 }
 
 // root: the project whose CLAUDE.md and AGENTS.md count. The session-start block
-// comes from the hooks when they sit beside this skill; an install that links
-// only skills/ reports it as unmeasured.
+// comes from the hooks in do-it's checkout (do-it's checkout.mjs finds it); an
+// install with no checkout to find reports it as unmeasured.
 export async function baselineSizes(root, { skillsDir = SKILLS } = {}) {
   const out = [];
   try {
-    const { decide } = await import('../../../hooks/lib/decide.mjs');
+    const { checkoutFor } = await import('../../do-it/scripts/checkout.mjs');
+    const checkout = checkoutFor(path.dirname(HERE));
+    const { decide } = await import(pathToFileURL(path.join(checkout, 'hooks/lib/decide.mjs')).href);
     const text = decide('session', { cwd: root }).context;
     if (text) out.push({ label: 'session-start block (hooks: posture, project docs, code map)', chars: text.length });
   } catch {
