@@ -56,12 +56,32 @@ test('a copied skill tree with no hooks/lib reports unverified and exits 2', () 
   assert.doesNotMatch(r.stdout, /clean/, 'a scan that did not run is never clean');
 });
 
+// The curl install: skills copied into ~/.claude/skills, the checkout kept in
+// DO_IT_HOME, and each copy's source recorded in ~/.claude/do-it/install.json.
+test('a copy the installer recorded resolves its checkout through the manifest', () => {
+  const { dir } = gitRepo();
+  const home = tmpDir('do-it-home-');
+  const copies = ['guard-it', 'do-it'].map((name) => {
+    const dst = path.join(home, '.claude/skills', name);
+    fs.cpSync(path.join(ROOT, 'skills', name), dst, { recursive: true });
+    return { src: path.join(ROOT, 'skills', name), dst, kind: 'dir', hash: 'x' };
+  });
+  const skill = copies[0].dst;
+  fs.mkdirSync(path.join(home, '.claude/do-it'), { recursive: true });
+  fs.writeFileSync(path.join(home, '.claude/do-it/install.json'), JSON.stringify({ version: 1, copies }));
+  const r = spawnSync('node', [path.join(skill, 'scripts/scan.mjs')], { cwd: dir, encoding: 'utf8', env: cleanEnv({}, home) });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /^clean: \d+ rules/);
+});
+
 test('a root found with a module missing is unverified, never a throw', () => {
   const { dir } = gitRepo();
   const skill = copiedSkill();
   const root = path.dirname(path.dirname(skill));
   fs.mkdirSync(path.join(root, 'hooks/lib'), { recursive: true });
   fs.copyFileSync(path.join(ROOT, 'hooks/lib/checks.mjs'), path.join(root, 'hooks/lib/checks.mjs'));
+  fs.mkdirSync(path.join(root, 'skills/do-it/scripts'), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'skills/do-it/scripts/checkout.mjs'), path.join(root, 'skills/do-it/scripts/checkout.mjs'));
   const r = run(path.join(skill, 'scripts/scan.mjs'), dir);
   assert.equal(r.status, 2, r.stdout);
   assert.match(r.stderr, /^Unverified: cannot resolve .*skills\/track-it\/scripts\/config\.mjs/);

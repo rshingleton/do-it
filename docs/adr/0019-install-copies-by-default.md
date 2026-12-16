@@ -22,7 +22,7 @@ A recorded directory copy carries a tree hash, not a single file hash, so a re-r
 - Hooks and the OpenCode plugin are still registered by absolute path from the checkout the installer ran in, so that checkout stays on the machine. The copies settle the skill, agent and command reads, not the hook scripts. A host with hooks off needs no checkout at all.
 - `install.json` grows to one record per copied entry, roughly 108 for this repository, with a tree hash per directory. The doctor reads the same records it already read.
 - The junction fallback survives only under `--link`, where a Windows account without Developer Mode still gets a junction rather than a copy.
-- A skill that resolves its own scripts through a relative path still works, because the copy is a full tree, not a partial one.
+- A skill that resolves its own scripts, or a sibling skill's, through a relative path still works, because each copy is a full tree. Shared code outside `skills/` is not copied: a skill script that needs `hooks/lib` (guard-it's scan, usage-it's baseline) finds the checkout through `skills/do-it/scripts/checkout.mjs`, which reads each copy's source from `install.json`. Never reach `hooks/` by a relative path from a skill.
 
 ## Execution notes
 

@@ -333,6 +333,24 @@ test('baselineSizes measures the invocable descriptions and tolerates a missing 
   assert.match(out, /No session has a recorded start context/);
 });
 
+// The curl install: skills copied into ~/.claude/skills, the checkout kept in
+// DO_IT_HOME, and each copy's source recorded in ~/.claude/do-it/install.json.
+test('baselineSizes measures the session-start block from a copy the installer recorded', () => {
+  const home = tmp();
+  const copies = ['usage-it', 'do-it'].map((name) => {
+    const dst = path.join(home, '.claude/skills', name);
+    fs.cpSync(path.join(ROOT, 'skills', name), dst, { recursive: true });
+    return { src: path.join(ROOT, 'skills', name), dst, kind: 'dir', hash: 'x' };
+  });
+  fs.mkdirSync(path.join(home, '.claude/do-it'), { recursive: true });
+  fs.writeFileSync(path.join(home, '.claude/do-it/install.json'), JSON.stringify({ version: 1, copies }));
+  const usage = path.join(home, '.claude/skills/usage-it/scripts/usage.mjs');
+  const env = { ...process.env, HOME: home, USERPROFILE: home, DO_IT_USAGE_DIR: tmp() };
+  const out = execFileSync('node', [usage, '--baseline'], { env, encoding: 'utf8', cwd: ROOT });
+  assert.match(out, /session-start block \(hooks: .*~[\d,]+\)/);
+  assert.doesNotMatch(out, /hooks not found/);
+});
+
 test('days are local calendar days: a run that starts at 9:30pm New York time belongs to that day, not the next UTC day', () => {
   const dir = tmp();
   record(dir, { id: 'late', kind: 'session', agent: 'main', model: 'm', project: 'p', day: '2026-10-22', start: '2026-10-22T01:30:00.000Z', at: '2026-10-22T02:10:00.000Z', turns: 1, in: 1, out: 1, cr: 1, cc: 1 });

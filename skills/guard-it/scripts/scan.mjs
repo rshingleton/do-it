@@ -17,18 +17,16 @@ function unverified(why) {
   process.exit(2);
 }
 
-// The checkout holding the shared code: the nearest directory above this script
-// with hooks/lib/checks.mjs in it.
-function findCheckout(start) {
-  for (let dir = start; ; ) {
-    if (fs.existsSync(path.join(dir, 'hooks/lib/checks.mjs'))) return dir;
-    const parent = path.dirname(dir);
-    if (parent === dir) return null;
-    dir = parent;
-  }
+// The checkout holding the shared code (do-it's checkout.mjs). A skill copied
+// without its siblings cannot load even that, and has no checkout either.
+let checkoutFor = () => null;
+try {
+  ({ checkoutFor } = await import(pathToFileURL(path.join(HERE, '../../do-it/scripts/checkout.mjs')).href));
+} catch {
+  /* no sibling do-it skill */
 }
 
-const CHECKOUT = findCheckout(HERE);
+const CHECKOUT = checkoutFor(path.dirname(HERE));
 if (!CHECKOUT) unverified(`cannot resolve hooks/lib/checks.mjs from ${HERE}`);
 
 // Each module: the checkout's copy, else the sibling skill layout (an install
